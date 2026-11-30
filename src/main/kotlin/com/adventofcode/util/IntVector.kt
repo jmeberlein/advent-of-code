@@ -11,6 +11,13 @@ class IntVector(override val size: Int, init: (Int) -> Int) : Vector(size) {
         val UP = IntVector.of(-1, 0)
         val DOWN = IntVector.of(1, 0)
 
+        val N  = IntVector.of( 0, -1,  1)
+        val S  = IntVector.of( 0,  1, -1)
+        val NW = IntVector.of(-1,  0,  1)
+        val SE = IntVector.of( 1,  0, -1)
+        val NE = IntVector.of( 1, -1,  0)
+        val SW = IntVector.of(-1,  1,  0)
+
         fun of(vararg arr: Number): IntVector {
             return IntVector(arr.size) { i -> arr[i].toInt() }
         }

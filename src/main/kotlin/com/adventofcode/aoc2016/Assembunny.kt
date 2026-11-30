@@ -7,16 +7,19 @@ class Assembunny(arr: Iterable<String>) {
     var b = 0
     var c = 0
     var d = 0
+    val output = mutableListOf<Int>()
 
     fun run() {
         idx = 0
-        while (idx < commands.size) {
+        output.clear()
+        while (idx < commands.size && output.size < 10) {
             when (commands[idx][0]) {
                 "inc" -> inc(commands[idx][1])
                 "dec" -> dec(commands[idx][1])
                 "tgl" -> tgl(commands[idx][1])
                 "jnz" -> jnz(commands[idx][1], commands[idx][2])
                 "cpy" -> cpy(commands[idx][1], commands[idx][2])
+                "out" -> out(commands[idx][1])
             }
             idx++
         }
@@ -76,5 +79,9 @@ class Assembunny(arr: Iterable<String>) {
             "c" -> c = parse(op0)
             "d" -> d = parse(op0)
         }
+    }
+
+    fun out(op: String) {
+        output.add(parse(op))
     }
 }
