@@ -53,5 +53,4 @@ open class Day01 {
         ids.sortBy { counts[it] }
         return ids[0].toLong() * ids[1].toLong() * ids[2].toLong()
     }
-
 }
