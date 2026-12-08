@@ -54,7 +54,7 @@ open class Day03 {
         for (i in 0..<state.trees.size) {
             for (j in (i+1)..<state.trees.size) {
                 val diag = state.trees[j] - state.trees[i]
-                if (diag.magnitude(1.0).toInt() % 2 == 0) {
+                if (diag.magnitude(1.0).toInt() % 2 == 0 && (diag[0] * diag[1] > 0 || diag[1] == 0)) {
                     val rad = diag / 2.0
                     val other1 = state.trees[i] + rad + rad * IntMatrix.CW
                     val other2 = state.trees[i] + rad + rad * IntMatrix.CCW
@@ -64,6 +64,6 @@ open class Day03 {
                 }
             }
         }
-        return res / 2
+        return res
     }
 }
