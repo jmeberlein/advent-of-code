@@ -94,6 +94,12 @@ open class Day09 {
                 ALLOWED_STEPS[grid[pos]]!!.firstOrNull() { it != circuit.last() * -1 && !visited.contains(pos + it) }
             } else {
                 ALLOWED_STEPS[grid[pos]]!!.firstOrNull() {
+                    OPEN_JUNCTIONS[it]!!.contains(grid.getOrDefault(pos + it, '#')) && it != circuit.last() * -1
+                }
+            }
+
+            if (grid[pos] == '.' && step == null) {
+                ALLOWED_STEPS[grid[pos]]!!.firstOrNull() {
                     // Can't step into a wall
                     !WALL_JUNCTIONS[it]!!.contains(grid.getOrDefault(pos + it, '#')) &&
                     // Don't revisit places
@@ -110,12 +116,15 @@ open class Day09 {
                     pos -= last
                 } while (grid[pos] != '.')
 
-                val allowedSteps = ALLOWED_STEPS[grid[pos]]!!
-                step = allowedSteps.drop(allowedSteps.indexOf(last) + 1).firstOrNull() {
-                    // Can't step into a wall
-                    !WALL_JUNCTIONS[it]!!.contains(grid.getOrDefault(pos + it, '#')) &&
-                    // Don't revisit places
-                    !visited.contains(pos + it)
+                if (ALLOWED_STEPS[grid[pos]]!!.none { 
+                    OPEN_JUNCTIONS[it]!!.contains(grid.getOrDefault(pos + it, '#')) && it != circuit.last() * -1
+                }) {
+                    val allowedSteps = ALLOWED_STEPS[grid[pos]]!!
+                    step = allowedSteps.drop(allowedSteps.indexOf(last) + 1).firstOrNull() {
+                        !WALL_JUNCTIONS[it]!!.contains(grid.getOrDefault(pos + it, '#')) &&
+                        // Don't revisit places
+                        !visited.contains(pos + it)
+                    }
                 }
             }
 
